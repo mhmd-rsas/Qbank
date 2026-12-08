@@ -170,6 +170,9 @@ function ring(p, label) {
 function kpis(st) {
   return `<div class="kpis"><div><b>${st.n}</b>questions</div><div><b>${st.done}</b>answered</div><div><b>${st.done ? pct(st.ok, st.done) + '%' : '–'}</b>accuracy</div>${st.bad ? `<div><b>${st.bad}</b>to fix</div>` : ''}${st.flag ? `<div><b>${st.flag}</b>flagged</div>` : ''}</div>`;
 }
+// slide photo under a question stem (only same-site paths under data/images/; tap to open full size)
+const qImg = q => typeof q.img === 'string' && /^data\/images\/[\w./-]+$/.test(q.img) && !q.img.includes('..') ?
+  `<figure class="qfig"><a href="${esc(q.img)}" target="_blank" rel="noopener"><img src="${esc(q.img)}" alt="Slide image for this question (open full size)"></a></figure>` : '';
 function fmtExp(s) {
   // "Why the answer is right. A: why A is wrong. B, C: ..." -> paragraph + one line per wrong option
   const re = /(?:^|\s)((?:[A-E], )*[A-E]): /g, cuts = [];
@@ -454,7 +457,7 @@ function vQuiz() {
     <span class="grow"></span>${exam ? `<span class="timer" id="timer" role="timer" aria-label="Time left"></span>` : ''}
     <button type="button" class="btn ghost sm flagbtn" id="flag" aria-pressed="${!!prog.f[q.id]}" title="Flag (F)">⚑ ${prog.f[q.id] ? 'Flagged' : 'Flag'}</button></div>
    <div class="progressline" aria-hidden="true"><i data-w="${100 * answered / ses.ids.length}"></i></div>
-   <h1 class="sr">Question ${ses.i + 1}</h1><p class="stem" id="stem">${esc(q.stem)}</p>
+   <h1 class="sr">Question ${ses.i + 1}</h1><p class="stem" id="stem">${esc(q.stem)}</p>${qImg(q)}
    <div role="radiogroup" aria-labelledby="stem">${opts}</div>
    <div id="exp">${shown ? `<div class="exp ${mine === q.answer ? 'good' : 'poor'}"><b>${mine === q.answer ? 'Correct' : 'Incorrect. Answer: ' + q.answer}</b>${fmtExp(q.explanation)}<div class="mute small">${esc(q.source)}${q.lec.summary.length ? ` · <a href="${href(q.lec.b, q.lec.d, q.lec, 'summary')}">Lecture summary</a>` : ''}</div></div>` : ''}</div>
    <div class="sticky"><div class="row bar3"><button type="button" class="btn ghost" id="prev" ${ses.i ? '' : 'disabled'} aria-label="Previous question">‹ <span class="wide">Previous</span></button>
@@ -515,7 +518,7 @@ async function finish(timeUp) {
 }
 function reviewItem(q, mine) {
   return `<details class="box"><summary><span class="pill ${mine == null ? '' : mine === q.answer ? 'ok' : 'bad'}">${mine == null ? 'skipped' : mine === q.answer ? 'correct' : 'incorrect'}</span>${prog.f[q.id] ? '<span class="pill flag">flagged</span>' : ''}<span class="grow plain">${esc(q.stem.length > 140 ? q.stem.slice(0, 140) + '…' : q.stem)}</span></summary>
-   <p class="mute small">${esc(q.lec.d.name)} · ${esc(q.lec.title)}</p><p class="stem">${esc(q.stem)}</p>
+   <p class="mute small">${esc(q.lec.d.name)} · ${esc(q.lec.title)}</p><p class="stem">${esc(q.stem)}</p>${qImg(q)}
    ${Object.entries(q.options).map(([k, v]) => `<div class="opt${k === q.answer ? ' right' : k === mine ? ' wrong' : ''}"><span class="k">${k}</span><span>${esc(v)}${k === q.answer ? ' <b>(correct)</b>' : k === mine ? ' <b>(your answer)</b>' : ''}</span></div>`).join('')}
    <div class="exp">${fmtExp(q.explanation)}<div class="mute small">${esc(q.source)}</div></div></details>`;
 }
@@ -652,7 +655,7 @@ function vQuestion(r) {
   const a = prog.a[q.id], l = q.lec;
   main.innerHTML = `${crumbs(l.b, l.d, l, 'Question')}
    <h1 class="sr">Question</h1><p class="mute small">${a ? 'Last answer ' + a.l + (a.ok ? ' (correct)' : ' (incorrect)') + ', ' + plural(a.n, 'attempt') : 'Not answered yet'}</p>
-   <p class="stem">${esc(q.stem)}</p>${Object.entries(q.options).map(([k, v]) => `<div class="opt" data-k="${k}"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('')}
+   <p class="stem">${esc(q.stem)}</p>${qImg(q)}${Object.entries(q.options).map(([k, v]) => `<div class="opt" data-k="${k}"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('')}
    <div class="row mt"><button type="button" class="btn" id="one">Answer this question</button><button type="button" class="btn ghost" id="show">Show answer</button>
    <button type="button" class="btn ghost flagbtn" id="fl" aria-pressed="${!!prog.f[q.id]}">⚑ ${prog.f[q.id] ? 'Flagged' : 'Flag'}</button></div><div id="ans"></div>`;
   $('#one').onclick = () => startSession([q.id], {mode: 'practice', label: l.title});
