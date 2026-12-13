@@ -1,8 +1,8 @@
 {
- "version": "cb593e391d07",
- "built": "8 Dec 2026",
+ "version": "1d4a21208ce5",
+ "built": "13 Dec 2026",
  "bundle": "data/all.json",
- "modules": [{"name": "Oncology", "title": "Oncology & Hematologic Malignancies", "note": ""}, {"name": "Hematology", "title": "Hematology & Immunology", "note": ""}, {"name": "Foundations", "title": "Foundations", "note": ""}],
+ "modules": [{"name": "Oncology", "title": "Oncology & Hematologic Malignancies", "note": ""}, {"name": "Hematology", "title": "Hematology & Immunology", "note": ""}, {"name": "Foundations", "title": "Foundations", "note": ""}, {"name": "Yaso", "title": "Yaso", "note": ""}],
  "lectures": [
   "data/oncology/immunology/stem-cell-transplantation.json",
   "data/oncology/clinical-sciences/clinical-manifestations-of-cancer.json",
@@ -130,6 +130,13 @@
   "data/foundations/social-medicine/the-social-determinants-of-health.json",
   "data/foundations/social-medicine/health-and-human-rights.json",
   "data/foundations/clinical-skills/introduction-to-clinical-skills.json",
-  "data/foundations/clinical-skills/the-medical-interview.json"
+  "data/foundations/clinical-skills/the-medical-interview.json",
+  "data/yaso/physiotherapy/wound-healing-and-skin-ulcers.json",
+  "data/yaso/physiotherapy/burn-wounds-to-the-skin.json",
+  "data/yaso/physiotherapy/lymphedema.json",
+  "data/yaso/physiotherapy/mastectomy.json",
+  "data/yaso/physiotherapy/diabetes-mellitus.json",
+  "data/yaso/physiotherapy/abdominal-surgeries.json",
+  "data/yaso/physiotherapy/prostatectomy.json"
  ]
 }
