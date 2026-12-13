@@ -1,5 +1,5 @@
 {
- "version": "1d4a21208ce5",
+ "version": "543b388b5dff",
  "built": "13 Dec 2026",
  "bundle": "data/all.json",
  "modules": [{"name": "Oncology", "title": "Oncology & Hematologic Malignancies", "note": ""}, {"name": "Hematology", "title": "Hematology & Immunology", "note": ""}, {"name": "Foundations", "title": "Foundations", "note": ""}, {"name": "Yaso", "title": "Yaso", "note": ""}],
